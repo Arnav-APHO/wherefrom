@@ -22,9 +22,21 @@
 
 Downloads fill up with `invoice (3).pdf` and `setup.exe` that lose all context the moment you move, rename, or clear browser history. `wherefrom` recovers origins immediately from files **already on your disk** using OS metadata and read-only browser history snapshots — then remembers future downloads quietly.
 
-## Install
+## Download
 
-Requires [Go 1.23+](https://go.dev/dl/) (zero CGO):
+Grab the binary for your OS from [**Releases**](https://github.com/Arnav-APHO/wherefrom/releases/latest):
+
+| OS | File |
+| :--- | :--- |
+| Windows (64-bit) | `wherefrom-windows-amd64.exe` |
+| macOS (Apple Silicon) | `wherefrom-darwin-arm64.tar.gz` |
+| macOS (Intel) | `wherefrom-darwin-amd64.tar.gz` |
+| Linux (64-bit) | `wherefrom-linux-amd64.tar.gz` |
+| Linux (ARM64) | `wherefrom-linux-arm64.tar.gz` |
+
+SHA-256 checksums are in `checksums.txt`.
+
+Or build from source ([Go 1.23+](https://go.dev/dl/), zero CGO):
 
 ```sh
 git clone https://github.com/Arnav-APHO/wherefrom.git
