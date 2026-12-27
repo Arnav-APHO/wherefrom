@@ -99,9 +99,9 @@ func Open(dbPath string) (*Store, error) {
 		}
 		_, _ = db.Exec(`PRAGMA user_version = 1`)
 	}
-	if userVersion < 2 {
+	if userVersion < 3 {
 		rescrubStoredURLs(db)
-		_, _ = db.Exec(`PRAGMA user_version = 2`)
+		_, _ = db.Exec(`PRAGMA user_version = 3`)
 	}
 	return &Store{db: db, dbPath: dbPath}, nil
 }
@@ -128,9 +128,26 @@ func rescrubStoredURLs(db *sql.DB) {
 		}
 	}
 	_ = rows.Close()
-	for _, u := range updates {
-		_, _ = db.Exec(`UPDATE provenance_events SET host_url=?, referrer_url=? WHERE id=?`, u.h, u.r, u.id)
+	if len(updates) == 0 {
+		return
 	}
+	tx, err := db.Begin()
+	if err != nil {
+		return
+	}
+	stmt, err := tx.Prepare(`UPDATE provenance_events SET host_url=?, referrer_url=? WHERE id=?`)
+	if err != nil {
+		_ = tx.Rollback()
+		return
+	}
+	defer stmt.Close()
+	for _, u := range updates {
+		if _, err := stmt.Exec(u.h, u.r, u.id); err != nil {
+			_ = tx.Rollback()
+			return
+		}
+	}
+	_ = tx.Commit()
 }
 
 // Close closes the underlying database.

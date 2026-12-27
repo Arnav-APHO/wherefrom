@@ -443,9 +443,14 @@ $saveNoteAction = {
         $pinfo.FileName = $data.exe_path
         $pinfo.CreateNoWindow = $true
         $pinfo.UseShellExecute = $false
-        $safePath = $data.file_path.Replace('"', '\"')
-        $safeText = $text.Replace('"', '\"')
-        $pinfo.Arguments = "note `"$safePath`" `"$safeText`""
+        $quoteArg = {
+            param([string]$s)
+            # Escape embedded quotes and trailing backslashes for CommandLineToArgvW.
+            $e = $s -replace '(\\*)"', '$1$1\"'
+            $e = $e -replace '(\\+)$', '$1$1'
+            return "`"$e`""
+        }
+        $pinfo.Arguments = "note " + (& $quoteArg $data.file_path) + " " + (& $quoteArg $text)
         $proc = [System.Diagnostics.Process]::Start($pinfo)
         $proc.WaitForExit(5000) | Out-Null
         if ($text) {

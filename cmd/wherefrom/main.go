@@ -26,7 +26,7 @@ import (
 	"github.com/wherefrom/wherefrom/internal/watcher"
 )
 
-const version = "0.1.0"
+var version = "dev"
 
 func main() {
 	if len(os.Args) < 2 {
