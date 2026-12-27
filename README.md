@@ -20,17 +20,15 @@
 
 ## Install
 
-**Windows** (PowerShell):
-```powershell
-irm https://raw.githubusercontent.com/Arnav-APHO/wherefrom/main/install.ps1 | iex
-```
+Requires [Go 1.23+](https://go.dev/dl/) (zero CGO):
 
-**macOS / Linux:**
 ```sh
-curl -fsSL https://raw.githubusercontent.com/Arnav-APHO/wherefrom/main/install.sh | sh
+git clone https://github.com/Arnav-APHO/wherefrom.git
+cd wherefrom
+CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o wherefrom ./cmd/wherefrom
 ```
 
-Or download directly from [**Releases**](https://github.com/Arnav-APHO/wherefrom/releases/latest) (`.exe` for Windows, `.tar.gz` for macOS & Linux, `checksums.txt` included).
+*(On Windows, use `-o wherefrom.exe`.)*
 
 ## Usage
 
