@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="wf-token" content="__WHEREFROM_TOKEN__">
+  <title>wherefrom — Local File Provenance</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">w</span>
+        <div>
+          <h1>wherefrom</h1>
+          <p class="subtitle" id="privacy-badge">100% local · 0 KB sent anywhere</p>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <input id="search" type="search" placeholder="Search files, domains, titles, notes… (press /)" autocomplete="off" spellcheck="false">
+      </div>
+
+      <div class="topbar-actions">
+        <button class="btn" id="btn-export" title="Download current view as CSV">Export CSV</button>
+        <button class="btn" id="btn-scan" title="Rescan watched folders">Rescan</button>
+        <div class="view-toggle" role="group" aria-label="View mode">
+          <button class="btn btn-seg active" data-view="cards">Cards</button>
+          <button class="btn btn-seg" data-view="table">Table</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="filters" aria-label="Categories">
+      <button class="pill active" data-cat="all">All</button>
+      <button class="pill" data-cat="pdf">PDFs</button>
+      <button class="pill" data-cat="image">Images</button>
+      <button class="pill" data-cat="installer">Installers</button>
+      <button class="pill" data-cat="archive">Archives</button>
+      <button class="pill" data-cat="document">Documents</button>
+      <button class="pill" data-cat="missing_origin">Missing Origin</button>
+      <button class="pill" data-cat="forgotten">Forgotten 30d+</button>
+    </nav>
+
+    <main id="content" class="content" aria-live="polite">
+      <div class="empty">Loading local index…</div>
+    </main>
+  </div>
+
+  <dialog id="trash-dialog" class="dialog">
+    <h3>Move file to Trash?</h3>
+    <p id="trash-filename" class="mono"></p>
+    <p class="muted">wherefrom never auto-deletes files. This moves the file to your OS Recycle Bin / Trash and keeps its provenance record.</p>
+    <div class="dialog-actions">
+      <button class="btn" id="trash-cancel">Cancel</button>
+      <button class="btn btn-danger" id="trash-confirm">Move to Trash</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

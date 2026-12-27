@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "wherefrom — Local Provenance Bridge",
+  "version": "0.1.0",
+  "description": "Optionally sends download tab title & referrer URL strictly to your local wherefrom daemon on 127.0.0.1. Zero cloud, zero telemetry.",
+  "permissions": ["downloads", "tabs", "storage"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": false
+  }
+}
